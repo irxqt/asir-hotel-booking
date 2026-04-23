@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Asir Hotel</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        section {
+            display: none;
+            height: 100vh;
+            transition: opacity 0.8s ease;
+            overflow-y: auto;
+        }
+
+        section.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        #welcome {
+            background-image: url('Soudah.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+            padding: 20px;
+        }
+
+        #welcome h1 {
+            font-size: 40px;
+        }
+
+        #welcome h2 {
+            font-size: 22px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 18px;
+            background-color: #ffffffcc;
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #ffffffee;
+        }
+
+        #booking {
+            background-image: url('hotel.jpg');
+            background-size: cover;
+            background-position: center;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background-color: rgb(252, 252, 252);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            width: 300px;
+            text-align: center;
+        }
+
+        input, .container button, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        .container button {
+            background-color: #2980b9;
+            color: white;
+        }
+
+        .container button:hover {
+            background-color: #1c5980;
+        }
+
+        #confirmation {
+            margin-top: 20px;
+            color: green;
+            white-space: pre-line;
+        }
+
+        #error {
+            margin-top: 10px;
+            color: red;
+        }
+
+        #about {
+            background: linear-gradient(#f0f4f7, #d6e4ec);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        #about h1 {
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        #about p {
+            font-size: 18px;
+            max-width: 700px;
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: #222;
+            display: flex;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        nav button {
+            background-color: transparent;
+            color: white;
+            border: none;
+            margin: 10px;
+        }
+
+        nav button:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+<nav>
+    <button onclick="showSection('welcome')">الرئيسية / Home</button>
+    <button onclick="showSection('booking')">الحجز / Booking</button>
+    <button onclick="showSection('about')">عن الفندق / About</button>
+</nav>
+
+<section id="welcome" class="active">
+    <h1>مرحباً ألف في فندق عسير<br><span>Welcome to Asir Hotel</span></h1>
+    <h2>استمتع بجمال الطبيعة والراحة المطلقة<br><span>Enjoy the beauty of nature and ultimate comfort</span></h2>
+    <button onclick="showSection('booking')">احجز الآن • Book Now</button>
+</section>
+
+<section id="booking">
+    <div class="container">
+        <h1>حجز غرفتك<br><span style="font-size: 18px;">Book Your Room</span></h1>
+        <form onsubmit="bookRoom(event)">
+            <input type="text" id="fullName" maxlength="40" placeholder="الاسم الكامل / Full Name" required pattern="^[A-Za-z\u0600-\u06FF\s]{1,40}$" title="الاسم يجب أن يحتوي فقط على أحرف ومسافات (حد أقصى 40 حرفاً)">
+            <input type="number" id="age" placeholder="العمر / Age" required min="18" max="100">
+            <input type="text" id="nationalID" placeholder="الهوية الوطنية / National ID" required pattern="\d{10}" title="يجب أن يكون 10 أرقام">
+            <input type="text" id="phoneNumber" placeholder="رقم الجوال / Phone Number" required pattern="\d{10}" title="يجب أن يكون 10 أرقام">
+            <input type="email" id="email" placeholder="البريد الإلكتروني / Email (اختياري)">
+            <input type="date" id="checkIn" required>
+            <input type="date" id="checkOut" required>
+            <input type="number" id="rooms" min="1" max="2" placeholder="عدد الغرف (1-2) / Rooms (1-2)" required>
+            <select id="paymentMethod" required>
+                <option value="" disabled selected>طريقة الدفع / Payment Method</option>
+                <option value="Cash">نقداً / Cash</option>
+                <option value="Credit Card">بطاقة ائتمانية / Credit Card</option>
+                <option value="Mada">مدى / Mada</option>
+            </select>
+            <button type="submit">احجز الآن • Book Now</button>
+        </form>
+        <div id="confirmation"></div>
+        <div id="error"></div>
+    </div>
+</section>
+
+<section id="about">
+    <h1>عن الفندق / About the Hotel</h1>
+    <p>يقع فندق عسير في قلب منطقة السودة الجبلية، ويوفر أجواء طبيعية ساحرة وهواءً عليلاً وإطلالة بانورامية على جبال تهامة.</p>
+    <p>Asir Hotel is nestled in the heart of the majestic Soudah mountains, offering fresh mountain air and panoramic views of the Tihama valleys.</p>
+    <br>
+    <p>🚪 خدماتنا تشمل:</p>
+    <p>• غرف بإطلالة خلابة • خدمة واي فاي مجانية • مطعم جبلي فاخر • مواقف خاصة</p>
+    <p>• Scenic View Rooms • Free Wi-Fi • Mountain Restaurant • Private Parking</p>
+    <br>
+    <p>📞 تواصل معنا:</p>
+    <p>+966 555 123 456 | info@asirhotel.com</p>
+</section>
+
+<script>
+    function showSection(id) {
+        const sections = document.querySelectorAll("section");
+        sections.forEach(sec => sec.classList.remove("active"));
+        document.getElementById(id).classList.add("active");
+    }
+
+    function bookRoom(event) {
+        event.preventDefault();
+
+        let name = document.getElementById('fullName').value.trim();
+        let age = parseInt(document.getElementById('age').value);
+        let nationalID = document.getElementById('nationalID').value;
+        let phone = document.getElementById('phoneNumber').value;
+        let email = document.getElementById('email').value || 'غير محدد / Not provided';
+        let checkIn = new Date(document.getElementById('checkIn').value);
+        let checkOut = new Date(document.getElementById('checkOut').value);
+        let rooms = parseInt(document.getElementById('rooms').value);
+        let payment = document.getElementById('paymentMethod').value;
+
+        let errorDiv = document.getElementById('error');
+        let confirmDiv = document.getElementById('confirmation');
+
+        errorDiv.innerText = "";
+        confirmDiv.innerText = "";
+
+        const namePattern = /^[A-Za-z\u0600-\u06FF\s]{1,40}$/;
+
+        if (!namePattern.test(name)) {
+            errorDiv.innerText = "الاسم يجب أن يحتوي فقط على أحرف ومسافات (حد أقصى 40 حرفاً).";
+            return;
+        }
+
+        if (age < 18 || age > 100) {
+            errorDiv.innerText = "العمر يجب أن يكون بين 18 و 100.";
+            return;
+        }
+
+        if (!/^\d{10}$/.test(nationalID)) {
+            errorDiv.innerText = "رقم الهوية يجب أن يكون 10 أرقام.";
+            return;
+        }
+
+        if (!/^\d{10}$/.test(phone)) {
+            errorDiv.innerText = "رقم الجوال يجب أن يكون 10 أرقام.";
+            return;
+        }
+
+        let dayDiff = (checkOut - checkIn) / (1000 * 60 * 60 * 24);
+        if (isNaN(dayDiff) || dayDiff < 1) {
+            errorDiv.innerText = "تاريخ المغادرة يجب أن يكون بعد الوصول بيوم.";
+            return;
+        }
+
+        if (dayDiff > 31) {
+            errorDiv.innerText = "لا يمكن الحجز لأكثر من شهر مقدمًا.";
+            return;
+        }
+
+        if (rooms < 1 || rooms > 2) {
+            errorDiv.innerText = "الحد الأقصى غرفتين فقط.";
+            return;
+        }
+
+        if (!payment) {
+            errorDiv.innerText = "يرجى اختيار طريقة الدفع.";
+            return;
+        }
+
+        confirmDiv.innerText = `
+✅ شكراً ${name}! تم الحجز بنجاح.\n
+🔢 الهوية: ${nationalID}\n
+📱 الجوال: ${phone}\n
+📧 البريد: ${email}\n
+🗓️ من ${checkIn.toDateString()} إلى ${checkOut.toDateString()} لعدد ${rooms} غرفة.\n
+💳 طريقة الدفع: ${payment}
+        `;
+    }
+
+    showSection('welcome');
+</script>
+
+</body>
+</html>
